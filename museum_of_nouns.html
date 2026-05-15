@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Museum of Nouns — Grade 6 English Grammar Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FAF3E3;
+  --cream-deep: #F2E6CA;
+  --ink: #2A1D14;
+  --ink-soft: #4A3829;
+  --teal: #2D6E5C;
+  --teal-soft: #B8D7CC;
+  --saffron: #D97706;
+  --saffron-soft: #FDD9A8;
+  --terracotta: #C44536;
+  --terracotta-soft: #F5C9C3;
+  --plum: #6B2D5C;
+  --plum-soft: #DCC1D2;
+  --indigo: #1E3A8A;
+  --gold: #C9A227;
+  --green-correct: #15803D;
+  --red-wrong: #B91C1C;
+  --shadow: 0 4px 0 rgba(42, 29, 20, 0.15), 0 8px 20px rgba(42, 29, 20, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Nunito', sans-serif;
+  font-size: 18px;
+  overflow-x: hidden;
+}
+
+body {
+  background-image:
+    radial-gradient(at 8% 12%, rgba(217, 119, 6, 0.06) 0%, transparent 40%),
+    radial-gradient(at 92% 88%, rgba(45, 110, 92, 0.06) 0%, transparent 40%),
+    radial-gradient(at 50% 50%, rgba(107, 45, 92, 0.03) 0%, transparent 60%);
+  background-attachment: fixed;
+}
+
+#app {
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, .display { font-family: 'Fraunces', serif; font-weight: 700; }
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--indigo);
+  outline-offset: 3px;
+}
+
+/* === TOP BAR === */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 4px;
+  margin-bottom: 16px;
+  border-bottom: 2px dashed rgba(42, 29, 20, 0.15);
+}
+
+.topbar .brand {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar .brand .seal {
+  width: 36px; height: 36px;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+.topbar .progress {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.topbar .dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: rgba(42, 29, 20, 0.15);
+  transition: all 0.3s;
+}
+.topbar .dot.active { background: var(--saffron); transform: scale(1.3); }
+.topbar .dot.done { background: var(--teal); }
+
+.topbar .controls { display: flex; gap: 10px; }
+.topbar .icon-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--cream-deep);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+}
+.topbar .icon-btn:hover { border-color: var(--ink); }
+.topbar .icon-btn.on { background: var(--gold); color: white; }
+
+/* === CARDS / SHARED === */
+.panel {
+  background: var(--cream-deep);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 14px 32px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: var(--shadow);
+}
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-primary:active { transform: translateY(1px); }
+
+.btn-ghost {
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  border: 2px solid var(--ink);
+  background: transparent;
+}
+.btn-ghost:hover { background: var(--ink); color: var(--cream); }
+
+/* === LAUNCH SCREEN === */
+.launch {
+  text-align: center;
+  padding: 40px 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.launch .eyebrow {
+  font-family: 'Nunito';
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+}
+
+.launch h1 {
+  font-size: clamp(48px, 8vw, 92px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+
+.launch h1 .of {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--saffron);
+}
+
+.launch .tagline {
+  font-size: 20px;
+  color: var(--ink-soft);
+  max-width: 560px;
+  margin: 0 auto 36px;
+  line-height: 1.5;
+}
+
+.launch .halls-preview {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  max-width: 720px;
+  margin: 0 auto 40px;
+}
+.launch .halls-preview .hp {
+  padding: 18px 10px;
+  border-radius: 14px;
+  border: 2px dashed var(--ink-soft);
+  background: var(--cream);
+  position: relative;
+}
+.launch .halls-preview .hp .icon { font-size: 32px; display: block; margin-bottom: 6px; }
+.launch .halls-preview .hp .name { font-family: 'Fraunces'; font-weight: 700; font-size: 14px; }
+.launch .halls-preview .hp .lock { position: absolute; top: 6px; right: 8px; font-size: 14px; opacity: 0.4; }
+
+.mode-select { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.mode-card {
+  padding: 18px 24px;
+  border-radius: 14px;
+  border: 3px solid var(--ink);
+  background: var(--cream);
+  text-align: left;
+  min-width: 220px;
+  transition: all 0.15s;
+}
+.mode-card .mtitle { font-family: 'Fraunces'; font-weight: 700; font-size: 20px; display: flex; align-items: center; gap: 8px; }
+.mode-card .mdesc { font-size: 14px; color: var(--ink-soft); margin-top: 4px; }
+.mode-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); background: white; }
+.mode-card.selected { background: var(--gold); color: var(--ink); border-color: var(--ink); }
+
+/* === MINI LESSON === */
+.lesson {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.lesson-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  align-self: flex-start;
+}
+.lesson-badge .icon { font-size: 18px; }
+
+.lesson h2 {
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 18px;
+}
+
+.lesson .definition {
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  margin-bottom: 28px;
+  max-width: 600px;
+}
+
+.lesson .examples {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.lesson .ex {
+  padding: 16px 24px;
+  border-radius: 14px;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  font-family: 'Fraunces';
+  font-weight: 700;
+  font-size: 24px;
+}
+
+.lesson .scene {
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--cream);
+  border: 2px dashed var(--ink-soft);
+  font-style: italic;
+  color: var(--ink-soft);
+  margin-bottom: 28px;
+}
+
+.lesson .nav { display: flex; justify-content: space-between; align-items: center; }
+.lesson .step-indicator {
+  font-size: 14px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+/* Hall theme classes */
+.theme-common { --hall: var(--teal); --hall-soft: var(--teal-soft); }
+.theme-proper { --hall: var(--saffron); --hall-soft: var(--saffron-soft); }
+.theme-collective { --hall: var(--terracotta); --hall-soft: var(--terracotta-soft); }
+.theme-abstract { --hall: var(--plum); --hall-soft: var(--plum-soft); }
+
+.lesson-badge.theme-common { background: var(--teal-soft); color: var(--teal); }
+.lesson-badge.theme-proper { background: var(--saffron-soft); color: #92400E; }
+.lesson-badge.theme-collective { background: var(--terracotta-soft); color: var(--terracotta); }
+.lesson-badge.theme-abstract { background: var(--plum-soft); color: var(--plum); }
+
+/* === TUTORIAL === */
+.tutorial { max-width: 800px; margin: 0 auto; width: 100%; flex: 1; display: flex; flex-direction: column; }
+
+.tara {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.tara .avatar {
+  width: 76px; height: 76px;
+  background: var(--saffron);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 38px;
+  flex-shrink: 0;
+}
+.tara .bubble {
+  background: white;
+  padding: 14px 20px;
+  border-radius: 18px;
+  border: 2px solid var(--ink);
+  position: relative;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.tara .bubble::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 24px;
+  width: 0; height: 0;
+  border-style: solid;
+  border-width: 8px 12px 8px 0;
+  border-color: transparent var(--ink) transparent transparent;
+}
+.tara .bubble strong { color: var(--saffron); }
+
+/* === HALLS === */
+.halls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+@media (max-width: 700px) {
+  .halls { grid-template-columns: repeat(2, 1fr); }
+}
+
+.hall {
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  padding: 20px 14px;
+  text-align: center;
+  min-height: 140px;
+  position: relative;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.hall .icon { font-size: 36px; display: block; margin-bottom: 8px; }
+.hall .name { font-family: 'Fraunces'; font-weight: 700; font-size: 17px; line-height: 1.1; }
+.hall .count {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.hall.common { background: var(--teal-soft); }
+.hall.proper { background: var(--saffron-soft); }
+.hall.collective { background: var(--terracotta-soft); }
+.hall.abstract { background: var(--plum-soft); }
+
+.hall.dragover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: var(--shadow);
+}
+.hall.correct-flash { animation: hallCorrect 0.6s ease; }
+.hall.wrong-flash { animation: hallWrong 0.5s ease; }
+
+@keyframes hallCorrect {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.08); background: #BBF7D0; }
+  60% { transform: scale(1.04); }
+}
+@keyframes hallWrong {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* === DRAG CARD === */
+.card-stage {
+  margin: 24px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.noun-card {
+  background: white;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  padding: 18px 32px;
+  font-family: 'Fraunces';
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: -0.01em;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, opacity 0.3s;
+  position: relative;
+}
+.noun-card:active { cursor: grabbing; }
+.noun-card.dragging {
+  z-index: 1000;
+  cursor: grabbing;
+  transform: rotate(-2deg) scale(1.05);
+  box-shadow: 0 12px 32px rgba(42, 29, 20, 0.25);
+}
+.noun-card.placed-correct {
+  animation: pop 0.5s ease forwards;
+}
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); background: #BBF7D0; }
+  100% { transform: scale(0.3); opacity: 0; }
+}
+.noun-card.placed-wrong {
+  animation: shake 0.4s;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.context-hint {
+  font-size: 14px;
+  color: var(--ink-soft);
+  font-style: italic;
+  text-align: center;
+}
+
+/* === FEEDBACK STRIPE === */
+.feedback {
+  margin-top: 16px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 17px;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid;
+}
+.feedback.correct {
+  display: flex;
+  background: #DCFCE7;
+  border-color: var(--green-correct);
+  color: #14532D;
+}
+.feedback.wrong {
+  display: flex;
+  background: #FEE2E2;
+  border-color: var(--red-wrong);
+  color: #7F1D1D;
+}
+.feedback.hint {
+  display: flex;
+  background: #FEF3C7;
+  border-color: var(--saffron);
+  color: #78350F;
+}
+
+/* === ROUND HEADER === */
+.round-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.round-header .label {
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.round-header h2 {
+  font-size: clamp(28px, 4.5vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.round-header .meta {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.round-header .meta .pill {
+  background: var(--cream-deep);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+}
+
+/* === ROUND 2: SENTENCE WALL === */
+.sentence-wall { margin-top: 24px; display: flex; flex-direction: column; gap: 14px; }
+.sentence {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 18px 22px;
+  font-size: 22px;
+  line-height: 1.6;
+  font-family: 'Fraunces';
+}
+.sentence .w {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+}
+.sentence .w.tappable:hover { background: var(--saffron-soft); }
+.sentence .w.target.unfixed {
+  background: var(--saffron-soft);
+  text-decoration: underline wavy var(--terracotta);
+  text-underline-offset: 3px;
+}
+.sentence .w.target.fixed {
+  background: var(--saffron);
+  color: white;
+  animation: glowPulse 0.6s ease;
+}
+.sentence .w.wrong-tap {
+  animation: shakeSmall 0.4s;
+}
+@keyframes shakeSmall {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+@keyframes glowPulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 rgba(217,119,6,0); }
+  50% { transform: scale(1.15); box-shadow: 0 0 24px rgba(217,119,6,0.6); }
+  100% { transform: scale(1); }
+}
+
+/* === ROUND 3: GLOW WORDS === */
+.sentence .w.abstract-glow {
+  background: var(--plum);
+  color: white;
+  animation: abstractGlow 1s ease infinite alternate;
+}
+@keyframes abstractGlow {
+  from { box-shadow: 0 0 12px rgba(107,45,92,0.5); }
+  to { box-shadow: 0 0 24px rgba(107,45,92,0.9); }
+}
+
+/* === ROUND 4: GROUP BUILDER === */
+.builder {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-top: 24px;
+  align-items: start;
+}
+@media (max-width: 700px) { .builder { grid-template-columns: 1fr; } }
+
+.shelf {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 14px;
+  min-height: 320px;
+}
+.shelf h4 {
+  font-family: 'Fraunces';
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+.token {
+  background: white;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  font-family: 'Fraunces';
+  font-weight: 700;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+.token:hover { background: var(--cream-deep); }
+.token.selected {
+  background: var(--gold);
+  border-color: var(--ink);
+  transform: translateX(4px);
+}
+.token.used {
+  opacity: 0.3;
+  pointer-events: none;
+  text-decoration: line-through;
+}
+
+.pairs {
+  background: var(--terracotta-soft);
+  border: 2px dashed var(--terracotta);
+  border-radius: 14px;
+  padding: 14px;
+  min-height: 320px;
+}
+.pairs h4 {
+  font-family: 'Fraunces';
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: var(--terracotta);
+}
+.pair {
+  background: white;
+  border: 2px solid var(--terracotta);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  font-family: 'Fraunces';
+  font-weight: 700;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: pairIn 0.4s ease;
+}
+@keyframes pairIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.pair .x { color: var(--terracotta); font-weight: 900; }
+
+/* === ROUND 5: LABEL MAKER === */
+.exhibit {
+  background: linear-gradient(135deg, var(--plum-soft) 0%, var(--saffron-soft) 100%);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  padding: 28px;
+  text-align: center;
+  margin-bottom: 18px;
+  position: relative;
+}
+.exhibit::before, .exhibit::after {
+  content: '';
+  position: absolute;
+  top: 8px; bottom: 8px;
+  width: 6px;
+  background: var(--gold);
+  border-radius: 3px;
+}
+.exhibit::before { left: 8px; }
+.exhibit::after { right: 8px; }
+.exhibit .scene-emoji { font-size: 72px; display: block; margin-bottom: 6px; }
+.exhibit .scene-name { font-family: 'Fraunces'; font-weight: 700; font-size: 22px; }
+.exhibit .scene-context { font-size: 14px; color: var(--ink-soft); margin-top: 4px; font-style: italic; }
+
+.label-template {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 20px;
+  font-family: 'Fraunces';
+  font-size: 22px;
+  line-height: 1.8;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.label-slot {
+  display: inline-block;
+  min-width: 110px;
+  padding: 4px 12px;
+  border-bottom: 3px dashed var(--saffron);
+  margin: 0 4px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.label-slot.empty::after { content: '___'; color: var(--ink-soft); }
+.label-slot.filled { border-bottom-style: solid; background: var(--saffron-soft); border-radius: 6px; }
+.label-slot.filled.has-card { border-bottom: 3px solid var(--saffron); }
+
+.noun-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px;
+  background: var(--cream);
+  border: 2px dashed var(--ink-soft);
+  border-radius: 14px;
+  margin-bottom: 14px;
+  justify-content: center;
+  min-height: 80px;
+}
+.tray-card {
+  background: white;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-family: 'Fraunces';
+  font-weight: 700;
+  font-size: 17px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tray-card:hover { background: var(--cream-deep); transform: translateY(-2px); }
+.tray-card.selected {
+  background: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+.tray-card.used { opacity: 0.3; pointer-events: none; }
+.tray-card .ntag {
+  display: block;
+  font-family: 'Nunito';
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+/* === RECAP === */
+.recap { max-width: 800px; margin: 0 auto; width: 100%; text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+.badge-hero {
+  width: 200px; height: 200px;
+  margin: 0 auto 24px;
+  background: radial-gradient(circle, var(--gold) 0%, var(--saffron) 70%);
+  border: 6px solid var(--ink);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 90px;
+  position: relative;
+  box-shadow: var(--shadow);
+  animation: badgeIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes badgeIn {
+  from { transform: scale(0) rotate(-180deg); opacity: 0; }
+  to { transform: scale(1) rotate(0); opacity: 1; }
+}
+.badge-hero.locked { background: var(--cream-deep); filter: grayscale(1); }
+
+.recap h2 { font-size: clamp(36px, 6vw, 56px); margin-bottom: 12px; }
+.recap .accuracy {
+  font-family: 'Fraunces';
+  font-size: 22px;
+  margin-bottom: 28px;
+  color: var(--ink-soft);
+}
+.recap .accuracy strong { color: var(--ink); font-weight: 900; }
+
+.recap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+@media (max-width: 700px) { .recap-grid { grid-template-columns: repeat(2, 1fr); } }
+.recap-cell {
+  background: var(--cream-deep);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 14px 10px;
+}
+.recap-cell .ricon { font-size: 28px; display: block; margin-bottom: 4px; }
+.recap-cell .rname { font-family: 'Fraunces'; font-weight: 700; font-size: 14px; }
+.recap-cell .rscore { font-size: 24px; font-weight: 900; margin-top: 6px; font-family: 'Fraunces'; }
+.recap-cell.mastered { background: #BBF7D0; border-color: var(--green-correct); }
+
+.weak-tip {
+  background: var(--saffron-soft);
+  border: 2px solid var(--saffron);
+  border-radius: 14px;
+  padding: 14px 20px;
+  margin-bottom: 24px;
+  font-size: 16px;
+  text-align: left;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+/* === ACCESSIBILITY === */
+.captions {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(42, 29, 20, 0.95);
+  color: var(--cream);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  z-index: 200;
+  max-width: 90%;
+  text-align: center;
+  display: none;
+  animation: captionIn 0.3s;
+}
+@keyframes captionIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.captions.show { display: block; }
+
+body.large-text { font-size: 21px; }
+body.large-text .noun-card { font-size: 36px; }
+body.large-text .sentence { font-size: 26px; }
+
+/* === MODAL === */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(42, 29, 20, 0.6);
+  display: none;
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-bg.show { display: flex; animation: fadeIn 0.2s; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 28px;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+}
+.modal h3 { font-size: 28px; margin-bottom: 12px; }
+.modal p { margin-bottom: 18px; font-size: 17px; color: var(--ink-soft); }
+.modal .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* === MISC === */
+.center-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.streak {
+  font-weight: 800;
+  color: var(--saffron);
+}
+
+.confetti {
+  position: fixed;
+  width: 10px; height: 10px;
+  z-index: 150;
+  pointer-events: none;
+  animation: confettiFall 2s ease-out forwards;
+}
+@keyframes confettiFall {
+  to { transform: translateY(120vh) rotate(720deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="captions" id="captions"></div>
+<div id="app"></div>
+<div class="modal-bg" id="modalBg">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+/* =====================================================
+   MUSEUM OF NOUNS — Grade 6 English Grammar Game
+   Built from G6_English_Nouns_Game spec
+   ===================================================== */
+
+/* ========== STATE ========== */
+const state = {
+  screen: 'launch',
+  mode: null,                  // 'team' | 'solo'
+  largeText: false,
+  captionsOn: true,
+  audioOn: true,
+  lessonStep: 0,               // 0..3 for 4 noun types
+  tutorialStep: 0,
+  round: 0,                    // current round (1..5)
+  roundIndex: 0,               // index within current round
+  // Per-noun-type tracking
+  typeStats: {
+    common:     { correct: 0, attempted: 0 },
+    proper:     { correct: 0, attempted: 0 },
+    collective: { correct: 0, attempted: 0 },
+    abstract:   { correct: 0, attempted: 0 },
+  },
+  roundStats: { 1: {c:0,t:0}, 2: {c:0,t:0}, 3: {c:0,t:0}, 4: {c:0,t:0}, 5: {c:0,t:0} },
+  // round-specific state buckets
+  r1: null, r2: null, r3: null, r4: null, r5: null,
+};
+
+/* ========== CONTENT (from Content_Bank) ========== */
+const HALLS = {
+  common:     { name: 'Common Hall',       icon: '🌳', short: 'Common'     },
+  proper:     { name: 'Proper Wing',       icon: '⭐', short: 'Proper'     },
+  collective: { name: 'Collective Corner', icon: '👥', short: 'Collective' },
+  abstract:   { name: 'Abstract Gallery',  icon: '✨', short: 'Abstract'   },
+};
+
+// Round 1: 10 cards covering all four noun types from Poorvi content
+const ROUND1_CARDS = [
+  { id: 'NB-001', word: 'tree',       type: 'common',     hint: 'A general name for a plant.' },
+  { id: 'NB-008', word: 'Gajaraj',    type: 'proper',     hint: 'The special name of the elephant.' },
+  { id: 'NB-007', word: 'friendship', type: 'abstract',   hint: 'A feeling/relationship you cannot touch.' },
+  { id: 'NB-013', word: 'team',       type: 'collective', hint: 'A group of players.' },
+  { id: 'NB-010', word: 'elephant',   type: 'common',     hint: 'A general animal name.' },
+  { id: 'NB-002', word: 'Neem Baba',  type: 'proper',     hint: 'Amber\'s special name for the tree.' },
+  { id: 'NB-024', word: 'wisdom',     type: 'abstract',   hint: 'Deep understanding — an idea.' },
+  { id: 'NB-021', word: 'bunch',      type: 'collective', hint: 'A group of bananas or flowers.' },
+  { id: 'NB-026', word: 'Bharat',     type: 'proper',     hint: 'The special name of our country.' },
+  { id: 'NB-006', word: 'kindness',   type: 'abstract',   hint: 'A caring quality you can feel.' },
+];
+
+// Round 2: Sentences with proper nouns to find and capitalize
+const ROUND2_SENTENCES = [
+  { sentence: 'amber sits under the tree.',                proper: ['amber'] },
+  { sentence: 'gajaraj lived in the royal stable.',        proper: ['gajaraj'] },
+  { sentence: 'rama natha worked hard in his garden.',     proper: ['rama','natha'] },
+  { sentence: 'bharat has unity in diversity.',            proper: ['bharat'] },
+  { sentence: 'surya enjoyed playing badminton.',          proper: ['surya'] },
+  { sentence: 'buntee ran back to his friend gajaraj.',    proper: ['buntee','gajaraj'] },
+  { sentence: 'chitra is from kerala.',                    proper: ['chitra','kerala'] },
+  { sentence: 'prabhat watched the players in the team.',  proper: ['prabhat'] },
+];
+
+// Round 3: Tap abstract nouns in sentences
+const ROUND3_SENTENCES = [
+  { sentence: 'The mahout shows kindness to the elephant.',           abstract: ['kindness'] },
+  { sentence: 'Gajaraj and Buntee share a deep friendship.',          abstract: ['friendship'] },
+  { sentence: 'Rama Natha understood the sage\'s wisdom.',            abstract: ['wisdom'] },
+  { sentence: 'Bharat shows unity in its diversity.',                 abstract: ['unity','diversity'] },
+  { sentence: 'The player showed great courage in the match.',        abstract: ['courage'] },
+  { sentence: 'Prabhat did not accept defeat.',                       abstract: ['defeat'] },
+  { sentence: 'Surya played the game with joy and enjoyment.',        abstract: ['joy','enjoyment'] },
+  { sentence: 'Hard work creates wealth and brings happiness.',       abstract: ['wealth','happiness'] },
+];
+
+// Round 4: Collective + object pairs
+const ROUND4_GROUPS = ['team', 'bunch', 'flock', 'group', 'pack', 'herd', 'class', 'bouquet'];
+const ROUND4_OBJECTS = ['players', 'bananas', 'birds', 'students', 'wolves', 'elephants', 'children', 'flowers'];
+const ROUND4_PAIRS = {
+  'team': 'players',
+  'bunch': 'bananas',
+  'flock': 'birds',
+  'group': 'students',
+  'pack': 'wolves',
+  'herd': 'elephants',
+  'class': 'children',
+  'bouquet': 'flowers',
+};
+
+// Round 5: Exhibit scenes for label making
+const ROUND5_EXHIBITS = [
+  {
+    emoji: '🐘🐕',
+    name: 'The Royal Stable',
+    context: 'Gajaraj the elephant and Buntee the dog became unlikely best friends.',
+    cards: [
+      { word: 'Gajaraj',    type: 'proper' },
+      { word: 'Buntee',     type: 'proper' },
+      { word: 'elephant',   type: 'common' },
+      { word: 'dog',        type: 'common' },
+      { word: 'friendship', type: 'abstract' },
+      { word: 'kindness',   type: 'abstract' },
+    ],
+    requiredTypes: ['proper', 'abstract'],
+  },
+  {
+    emoji: '🌳',
+    name: 'Amber and Neem Baba',
+    context: 'Amber loved the neem tree she called Neem Baba.',
+    cards: [
+      { word: 'Amber',     type: 'proper' },
+      { word: 'Neem Baba', type: 'proper' },
+      { word: 'tree',      type: 'common' },
+      { word: 'medicine',  type: 'common' },
+      { word: 'wisdom',    type: 'abstract' },
+      { word: 'friendship',type: 'abstract' },
+    ],
+    requiredTypes: ['proper', 'common'],
+  },
+];
+
+/* ========== HELPERS ========== */
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+function setApp(html) {
+  $('#app').innerHTML = html;
+  attachTopbarHandlers();
+}
+
+function topbar() {
+  const dots = ['L','T','1','2','3','4','5','R'];
+  const stages = ['launch','tutorial','round1','round2','round3','round4','round5','recap'];
+  // lesson phase counts as 'L' too
+  let activeIdx = stages.indexOf(state.screen);
+  if (state.screen === 'lesson') activeIdx = 0;
+  const dotEls = dots.map((d, i) => {
+    let cls = 'dot';
+    if (i < activeIdx) cls += ' done';
+    if (i === activeIdx) cls += ' active';
+    return `<span class="${cls}" title="${d}"></span>`;
+  }).join('');
+  return `
+    <div class="topbar">
+      <div class="brand"><span class="seal">M</span> Museum of Nouns</div>
+      <div class="progress">${dotEls}</div>
+      <div class="controls">
+        <button class="icon-btn ${state.captionsOn?'on':''}" id="btnCaptions" title="Toggle captions" aria-label="Toggle captions">CC</button>
+        <button class="icon-btn ${state.largeText?'on':''}" id="btnLarge" title="Toggle large text" aria-label="Toggle large text">A+</button>
+        <button class="icon-btn" id="btnHome" title="Home" aria-label="Home">⌂</button>
+      </div>
+    </div>`;
+}
+
+function attachTopbarHandlers() {
+  const c = $('#btnCaptions'); if (c) c.onclick = () => { state.captionsOn = !state.captionsOn; render(); };
+  const l = $('#btnLarge');    if (l) { l.onclick = () => { state.largeText = !state.largeText; document.body.classList.toggle('large-text', state.largeText); render(); }; }
+  const h = $('#btnHome');     if (h) h.onclick = () => confirm('Return to the home screen? Progress will reset.') && resetGame();
+}
+
+function caption(text) {
+  if (!state.captionsOn) return;
+  const el = $('#captions');
+  el.textContent = text;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function confetti() {
+  const colors = ['#D97706', '#C44536', '#2D6E5C', '#6B2D5C', '#C9A227'];
+  for (let i = 0; i < 36; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.background = colors[i % colors.length];
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.top = '-20px';
+    c.style.animationDelay = (Math.random() * 0.4) + 's';
+    c.style.transform = `rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 2200);
+  }
+}
+
+function showModal(title, body, actions) {
+  $('#modal').innerHTML = `
+    <h3>${title}</h3>
+    <p>${body}</p>
+    <div class="actions">${actions}</div>`;
+  $('#modalBg').classList.add('show');
+}
+function hideModal() { $('#modalBg').classList.remove('show'); }
+
+function recordAnswer(type, correct) {
+  state.typeStats[type].attempted++;
+  if (correct) state.typeStats[type].correct++;
+  if (state.round >= 1 && state.round <= 5) {
+    state.roundStats[state.round].t++;
+    if (correct) state.roundStats[state.round].c++;
+  }
+}
+
+function resetGame() {
+  Object.assign(state, {
+    screen: 'launch', mode: null, lessonStep: 0, tutorialStep: 0,
+    round: 0, roundIndex: 0,
+    typeStats: {
+      common:     { correct: 0, attempted: 0 },
+      proper:     { correct: 0, attempted: 0 },
+      collective: { correct: 0, attempted: 0 },
+      abstract:   { correct: 0, attempted: 0 },
+    },
+    roundStats: { 1: {c:0,t:0}, 2: {c:0,t:0}, 3: {c:0,t:0}, 4: {c:0,t:0}, 5: {c:0,t:0} },
+    r1: null, r2: null, r3: null, r4: null, r5: null,
+  });
+  hideModal();
+  render();
+}
+
+function shuffle(arr) { return arr.slice().sort(() => Math.random() - 0.5); }
+
+/* ========== ROUTER ========== */
+function render() {
+  switch (state.screen) {
+    case 'launch':  return renderLaunch();
+    case 'lesson':  return renderLesson();
+    case 'tutorial':return renderTutorial();
+    case 'round1':  return renderRound1();
+    case 'round2':  return renderRound2();
+    case 'round3':  return renderRound3();
+    case 'round4':  return renderRound4();
+    case 'round5':  return renderRound5();
+    case 'recap':   return renderRecap();
+  }
+}
+
+/* ========== SCREEN: LAUNCH ========== */
+function renderLaunch() {
+  setApp(`
+    ${topbar()}
+    <div class="launch">
+      <div class="eyebrow">Grade 6 · English Grammar · Poorvi Units 1–5</div>
+      <h1>The Museum <span class="of">of</span> Nouns</h1>
+      <p class="tagline">Step inside a museum with four locked halls. Sort, spot, group and label nouns to unlock every exhibit — and earn the Curator Badge.</p>
+
+      <div class="halls-preview">
+        <div class="hp"><span class="icon">🌳</span><span class="name">Common Hall</span><span class="lock">🔒</span></div>
+        <div class="hp"><span class="icon">⭐</span><span class="name">Proper Wing</span><span class="lock">🔒</span></div>
+        <div class="hp"><span class="icon">👥</span><span class="name">Collective Corner</span><span class="lock">🔒</span></div>
+        <div class="hp"><span class="icon">✨</span><span class="name">Abstract Gallery</span><span class="lock">🔒</span></div>
+      </div>
+
+      <div style="margin-bottom:16px; font-weight:700; color:var(--ink-soft);">Choose a mode</div>
+      <div class="mode-select">
+        <button class="mode-card ${state.mode==='team'?'selected':''}" data-mode="team">
+          <div class="mtitle">🎒 Team Rotation</div>
+          <div class="mdesc">Multi-player classroom mode<br>with teacher controls</div>
+        </button>
+        <button class="mode-card ${state.mode==='solo'?'selected':''}" data-mode="solo">
+          <div class="mtitle">👤 Solo Practice</div>
+          <div class="mdesc">One student at the panel<br>for individual practice</div>
+        </button>
+      </div>
+
+      <div class="center-actions">
+        <button class="btn-primary" id="startBtn" ${state.mode?'':'disabled style="opacity:0.4;cursor:not-allowed;"'}>
+          Start the Journey →
+        </button>
+      </div>
+      <div style="margin-top:20px;font-size:13px;color:var(--ink-soft);">~30 min · Built for classroom projection & tablets</div>
+    </div>
+  `);
+
+  $$('.mode-card').forEach(c => c.onclick = () => { state.mode = c.dataset.mode; render(); });
+  const start = $('#startBtn');
+  if (state.mode) start.onclick = () => { state.screen = 'lesson'; state.lessonStep = 0; render(); caption('Mini Lesson: Learn the four noun types.'); };
+}
+
+/* ========== SCREEN: MINI LESSON ========== */
+const LESSON_PAGES = [
+  { type:'common', icon:'🌳', name:'Common Noun',
+    def:'A general name for a person, place, animal, or thing.',
+    ex:['tree','friend'],
+    scene:'A museum guide points to many similar things — many trees, many books, many players.',
+    checkWord:'elephant', checkAnswer:'common', checkHint:'Are there many of this kind?' },
+  { type:'proper', icon:'⭐', name:'Proper Noun',
+    def:'A special name of a person, place, animal, or thing. It always begins with a capital letter.',
+    ex:['Gajaraj','Bharat'],
+    scene:'A spotlight falls on one special exhibit. The first letter glows.',
+    checkWord:'Neem Baba', checkAnswer:'proper', checkHint:'It is a special name.' },
+  { type:'collective', icon:'👥', name:'Collective Noun',
+    def:'Names a group of people, animals, or things.',
+    ex:['team','bunch'],
+    scene:'Many small items come together to form one group exhibit.',
+    checkWord:'flock', checkAnswer:'collective', checkHint:'Look for a group word.' },
+  { type:'abstract', icon:'✨', name:'Abstract Noun',
+    def:'Names a feeling, idea, or quality that we cannot touch.',
+    ex:['friendship','wisdom'],
+    scene:'A glowing thought bubble appears, because the noun is felt or understood — not held.',
+    checkWord:'kindness', checkAnswer:'abstract', checkHint:'Can you touch it, or can you only feel it?' },
+];
+
+function renderLesson() {
+  const step = state.lessonStep;
+  const page = LESSON_PAGES[step];
+  setApp(`
+    ${topbar()}
+    <div class="lesson">
+      <div class="lesson-badge theme-${page.type}"><span class="icon">${page.icon}</span> ${page.name}</div>
+      <h2>${page.name.replace(' Noun','')}<span style="color:var(--ink-soft);font-style:italic;font-weight:400;"> noun</span></h2>
+      <p class="definition">${page.def}</p>
+      <div class="examples">
+        ${page.ex.map(e => `<div class="ex">${e}</div>`).join('')}
+      </div>
+      <div class="scene">💡 ${page.scene}</div>
+
+      <div class="panel" style="background:var(--cream);">
+        <div style="font-weight:700;margin-bottom:10px;font-size:14px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-soft);">Quick Check</div>
+        <div style="font-size:18px;margin-bottom:14px;">Which hall does <strong style="font-family:Fraunces;font-size:22px;">${page.checkWord}</strong> belong to?</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          ${Object.entries(HALLS).map(([k,h]) =>
+            `<button class="btn-ghost lesson-check" data-key="${k}">${h.icon} ${h.short}</button>`
+          ).join('')}
+        </div>
+        <div class="feedback" id="lessonFb"></div>
+      </div>
+
+      <div class="nav" style="margin-top:24px;">
+        <div class="step-indicator">Lesson ${step+1} of ${LESSON_PAGES.length}</div>
+        <button class="btn-primary" id="lessonNext" disabled style="opacity:0.4;">${step === LESSON_PAGES.length-1 ? 'Meet Curator Tara →' : 'Next noun type →'}</button>
+      </div>
+    </div>
+  `);
+
+  let answered = false;
+  $$('.lesson-check').forEach(btn => {
+    btn.onclick = () => {
+      if (answered) return;
+      const guess = btn.dataset.key;
+      const fb = $('#lessonFb');
+      if (guess === page.checkAnswer) {
+        answered = true;
+        fb.className = 'feedback correct';
+        fb.innerHTML = `✓ Correct! <strong>${page.checkWord}</strong> belongs in the ${HALLS[page.checkAnswer].name}.`;
+        recordAnswer(page.type, true);
+        const next = $('#lessonNext'); next.disabled = false; next.style.opacity = 1;
+        caption(`Correct. ${page.checkWord} is a ${page.name.toLowerCase()}.`);
+      } else {
+        fb.className = 'feedback hint';
+        fb.innerHTML = `Hint: ${page.checkHint}`;
+        caption('Try once more.');
+      }
+    };
+  });
+
+  $('#lessonNext').onclick = () => {
+    if (state.lessonStep < LESSON_PAGES.length - 1) {
+      state.lessonStep++;
+      render();
+    } else {
+      state.screen = 'tutorial';
+      state.tutorialStep = 0;
+      render();
+      caption('Tutorial: Curator Tara will show you how to play.');
+    }
+  };
+}
+
+/* ========== SCREEN: TUTORIAL ========== */
+const TUTORIAL_CARDS = [
+  { word:'tree',  type:'common', tip:'A general name for a thing — drag it to Common Hall.' },
+  { word:'Bharat', type:'proper', tip:'A special name beginning with a capital — drag it to Proper Wing.' },
+];
+
+function renderTutorial() {
+  const step = state.tutorialStep;
+  const done = step >= TUTORIAL_CARDS.length;
+  if (done) {
+    state.screen = 'round1';
+    state.round = 1;
+    initRound1();
+    return render();
+  }
+  const card = TUTORIAL_CARDS[step];
+
+  setApp(`
+    ${topbar()}
+    <div class="tutorial">
+      <div class="tara">
+        <div class="avatar">👩🏽‍🏫</div>
+        <div class="bubble">
+          <strong>Curator Tara:</strong> ${card.tip}
+        </div>
+      </div>
+
+      <div class="round-header">
+        <div>
+          <div class="label">Tutorial</div>
+          <h2>Try a Practice Card</h2>
+        </div>
+        <div class="meta">
+          <span class="pill">Card ${step+1} / ${TUTORIAL_CARDS.length}</span>
+        </div>
+      </div>
+
+      <div class="card-stage">
+        <div class="noun-card" id="tutCard" data-type="${card.type}">${card.word}</div>
+        <div class="context-hint">Drag the card to the correct museum hall — or tap the card, then tap a hall.</div>
+      </div>
+
+      <div class="halls">
+        ${Object.entries(HALLS).map(([k,h]) =>
+          `<button class="hall ${k}" data-key="${k}">
+            <span class="icon">${h.icon}</span>
+            <div class="name">${h.name}</div>
+          </button>`).join('')}
+      </div>
+
+      <div class="feedback" id="tutFb"></div>
+    </div>
+  `);
+
+  setupDragDrop({
+    cardSel: '#tutCard',
+    onDrop: (cardEl, hallKey) => {
+      const correct = cardEl.dataset.type === hallKey;
+      const fb = $('#tutFb');
+      const hallEl = $(`.hall[data-key="${hallKey}"]`);
+      if (correct) {
+        cardEl.classList.add('placed-correct');
+        hallEl.classList.add('correct-flash');
+        fb.className = 'feedback correct';
+        fb.textContent = `Perfect! ${card.word} is in the ${HALLS[hallKey].name}.`;
+        caption(`Correct. ${card.word} placed.`);
+        setTimeout(() => {
+          state.tutorialStep++;
+          render();
+        }, 1200);
+      } else {
+        cardEl.classList.add('placed-wrong');
+        hallEl.classList.add('wrong-flash');
+        fb.className = 'feedback hint';
+        fb.textContent = `Almost! Hint: ${card.tip}`;
+        caption('Try again.');
+        setTimeout(() => {
+          cardEl.classList.remove('placed-wrong');
+          hallEl.classList.remove('wrong-flash');
+        }, 500);
+      }
+    },
+  });
+}
+
+/* ========== GENERIC DRAG-AND-DROP (pointer based, mouse+touch) ========== */
+function setupDragDrop({ cardSel, onDrop }) {
+  const card = $(cardSel);
+  if (!card) return;
+  let dragging = false, offX=0, offY=0, startX=0, startY=0, didDrag=false, selected=false;
+  const halls = $$('.hall');
+
+  // Tap-select fallback for accessibility
+  card.addEventListener('click', (e) => {
+    if (didDrag) { didDrag = false; return; }
+    selected = !selected;
+    card.classList.toggle('selected');
+    card.style.outline = selected ? '4px solid var(--gold)' : '';
+  });
+
+  halls.forEach(h => {
+    h.addEventListener('click', (e) => {
+      // ignore if just released from drag
+      if (didDrag) return;
+      if (selected) {
+        selected = false;
+        card.style.outline = '';
+        onDrop(card, h.dataset.key);
+      }
+    });
+  });
+
+  card.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    dragging = true; didDrag = false;
+    card.setPointerCapture(e.pointerId);
+    const rect = card.getBoundingClientRect();
+    offX = e.clientX - rect.left;
+    offY = e.clientY - rect.top;
+    startX = e.clientX; startY = e.clientY;
+    card.style.position = 'fixed';
+    card.style.left = rect.left + 'px';
+    card.style.top  = rect.top  + 'px';
+    card.style.width = rect.width + 'px';
+    card.classList.add('dragging');
+  });
+
+  card.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) didDrag = true;
+    card.style.left = (e.clientX - offX) + 'px';
+    card.style.top  = (e.clientY - offY) + 'px';
+    // hover check
+    halls.forEach(h => {
+      const r = h.getBoundingClientRect();
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      h.classList.toggle('dragover', inside);
+    });
+  });
+
+  card.addEventListener('pointerup', (e) => {
+    if (!dragging) return;
+    dragging = false;
+    card.classList.remove('dragging');
+    let dropped = false;
+    halls.forEach(h => {
+      const r = h.getBoundingClientRect();
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      h.classList.remove('dragover');
+      if (inside && !dropped) {
+        dropped = true;
+        onDrop(card, h.dataset.key);
+      }
+    });
+    if (!dropped) {
+      // snap back
+      card.style.position = '';
+      card.style.left = ''; card.style.top = ''; card.style.width = '';
+    }
+  });
+}
+
+/* ========== SCREEN: ROUND 1 — NOUN CARD SWEEP ========== */
+function initRound1() {
+  state.r1 = {
+    cards: shuffle(ROUND1_CARDS),
+    idx: 0,
+    correct: 0,
+    attempts: 0,
+    attemptsOnCurrent: 0,
+  };
+}
+
+function renderRound1() {
+  const r = state.r1;
+  if (r.idx >= r.cards.length) return finishRound1();
+  const card = r.cards[r.idx];
+
+  setApp(`
+    ${topbar()}
+    <div class="round-header">
+      <div>
+        <div class="label">Round 1 of 5 · 5 min</div>
+        <h2>Noun Card Sweep</h2>
+      </div>
+      <div class="meta">
+        <span class="pill">Card ${r.idx+1} / ${r.cards.length}</span>
+        <span class="pill">✓ ${r.correct}</span>
+      </div>
+    </div>
+
+    <div style="text-align:center;color:var(--ink-soft);margin-bottom:8px;">Drag this word into the right museum hall.</div>
+
+    <div class="card-stage">
+      <div class="noun-card" id="r1Card" data-type="${card.type}">${card.word}</div>
+    </div>
+
+    <div class="halls">
+      ${Object.entries(HALLS).map(([k,h]) => `
+        <button class="hall ${k}" data-key="${k}">
+          <span class="icon">${h.icon}</span>
+          <div class="name">${h.name}</div>
+          <div class="count">${state.typeStats[k].correct} placed</div>
+        </button>`).join('')}
+    </div>
+
+    <div class="feedback" id="r1Fb"></div>
+  `);
+
+  setupDragDrop({
+    cardSel: '#r1Card',
+    onDrop: (cardEl, hallKey) => {
+      const correct = cardEl.dataset.type === hallKey;
+      const fb = $('#r1Fb');
+      const hallEl = $(`.hall[data-key="${hallKey}"]`);
+      r.attemptsOnCurrent++;
+      r.attempts++;
+      if (correct) {
+        cardEl.classList.add('placed-correct');
+        hallEl.classList.add('correct-flash');
+        fb.className = 'feedback correct';
+        fb.textContent = `Great sorting! ${card.word} belongs in the ${HALLS[hallKey].name}.`;
+        caption(`Correct. ${card.word} is a ${HALLS[card.type].short.toLowerCase()} noun.`);
+        recordAnswer(card.type, r.attemptsOnCurrent === 1);
+        r.correct++;
+        setTimeout(() => {
+          r.idx++; r.attemptsOnCurrent = 0; render();
+        }, 950);
+      } else {
+        cardEl.classList.add('placed-wrong');
+        hallEl.classList.add('wrong-flash');
+        const msg = wrongHallMessage(card.type, hallKey, card.hint);
+        fb.className = 'feedback hint';
+        fb.innerHTML = msg;
+        caption('Not quite. Read the hint.');
+        if (r.attemptsOnCurrent >= 2) {
+          // reveal and move on
+          recordAnswer(card.type, false);
+          setTimeout(() => {
+            fb.className = 'feedback hint';
+            fb.innerHTML = `The correct hall was <strong>${HALLS[card.type].name}</strong>. ${card.hint}`;
+            setTimeout(() => { r.idx++; r.attemptsOnCurrent = 0; render(); }, 1800);
+          }, 900);
+        } else {
+          setTimeout(() => {
+            cardEl.classList.remove('placed-wrong');
+            hallEl.classList.remove('wrong-flash');
+            cardEl.style.position = ''; cardEl.style.left = ''; cardEl.style.top = ''; cardEl.style.width = '';
+          }, 500);
+        }
+      }
+    },
+  });
+}
+
+function wrongHallMessage(correct, selected, hint) {
+  // Tailored hints from Feedback_Rules
+  if (correct === 'common' && selected === 'proper') return `This is a general name, not one special name. ${hint}`;
+  if (correct === 'proper' && selected === 'common') return `This is a <strong>special name</strong>. Special names begin with a capital letter.`;
+  if (correct === 'abstract' && selected === 'common') return `Hint: Can you <em>touch</em> it, or can you only <em>feel</em> it?`;
+  if (correct === 'collective' && selected === 'common') return `This word names a <strong>group</strong>. Look for many things together.`;
+  if (correct === 'abstract' && selected === 'proper') return `It is not a special name — it is a feeling or idea.`;
+  if (correct === 'common' && selected === 'abstract') return `You can <em>touch</em> this — it is not a feeling.`;
+  return `Almost! Hint: ${hint}`;
+}
+
+function finishRound1() {
+  const r = state.r1;
+  const passed = r.correct >= 8;
+  showModal(
+    passed ? '🌳 Common Hall unlocked!' : 'Round 1 complete',
+    `You sorted <strong>${r.correct} / ${r.cards.length}</strong> cards correctly. ${passed ? 'Excellent curator work!' : 'Good effort — let us continue.'}`,
+    `<button class="btn-primary" id="r1Next">On to Round 2 →</button>`
+  );
+  if (passed) confetti();
+  $('#r1Next').onclick = () => { hideModal(); state.screen = 'round2'; state.round = 2; initRound2(); render(); };
+}
+
+/* ========== SCREEN: ROUND 2 — PROPER NAME SPOTLIGHT ========== */
+function initRound2() {
+  state.r2 = {
+    sentences: ROUND2_SENTENCES.map(s => ({
+      ...s,
+      tokens: s.sentence.split(/(\s+)/).map(tok => {
+        const clean = tok.replace(/[.,!?;:]/g, '');
+        const isTarget = s.proper.includes(clean.toLowerCase());
+        return { text: tok, clean, isTarget, fixed: false };
+      }),
+    })),
+    correct: 0,
+    wrong: 0,
+    targetTotal: ROUND2_SENTENCES.reduce((acc, s) => acc + s.proper.length, 0),
+  };
+}
+
+function renderRound2() {
+  const r = state.r2;
+  setApp(`
+    ${topbar()}
+    <div class="round-header">
+      <div>
+        <div class="label">Round 2 of 5 · 4 min</div>
+        <h2>Proper Name Spotlight</h2>
+      </div>
+      <div class="meta">
+        <span class="pill">✓ ${r.correct} / ${r.targetTotal}</span>
+      </div>
+    </div>
+
+    <div style="text-align:center;color:var(--ink-soft);margin-bottom:8px;">
+      Tap the special names that should begin with a <strong>capital letter</strong>. Common nouns stay lowercase.
+    </div>
+
+    <div class="sentence-wall" id="r2Wall">
+      ${r.sentences.map((s, si) => `
+        <div class="sentence">
+          ${s.tokens.map((t, ti) =>
+            /^\s+$/.test(t.text) ? t.text :
+              `<span class="w tappable ${t.isTarget ? 'target unfixed' : ''}" data-si="${si}" data-ti="${ti}">${t.text}</span>`
+          ).join('')}
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="feedback" id="r2Fb"></div>
+
+    <div class="center-actions">
+      <button class="btn-primary" id="r2Done">Finish Round →</button>
+    </div>
+  `);
+
+  $$('#r2Wall .w').forEach(el => {
+    el.onclick = () => {
+      const si = +el.dataset.si, ti = +el.dataset.ti;
+      const tok = r.sentences[si].tokens[ti];
+      const fb = $('#r2Fb');
+      if (tok.fixed) return;
+      if (tok.isTarget) {
+        // capitalize first letter of clean
+        const capped = tok.text[0].toUpperCase() + tok.text.slice(1);
+        tok.text = capped;
+        tok.fixed = true;
+        el.innerHTML = capped;
+        el.classList.remove('unfixed');
+        el.classList.add('fixed');
+        r.correct++;
+        recordAnswer('proper', true);
+        fb.className = 'feedback correct';
+        fb.textContent = `Yes! Special names need capital letters.`;
+        caption('Correct. Capital letter added.');
+        if (r.correct === r.targetTotal) {
+          setTimeout(finishRound2, 800);
+        }
+      } else {
+        el.classList.add('wrong-tap');
+        r.wrong++;
+        recordAnswer('proper', false);
+        fb.className = 'feedback hint';
+        fb.textContent = `This is a general name, not a special name. Look for a person, place, art form, or country name.`;
+        caption('Not a special name.');
+        setTimeout(() => el.classList.remove('wrong-tap'), 400);
+      }
+    };
+  });
+
+  $('#r2Done').onclick = finishRound2;
+}
+
+function finishRound2() {
+  const r = state.r2;
+  const passed = r.correct >= 7;
+  showModal(
+    passed ? '⭐ Proper Wing unlocked!' : 'Round 2 complete',
+    `You found <strong>${r.correct} / ${r.targetTotal}</strong> proper nouns. ${passed ? 'Beautifully spotted!' : 'A solid effort.'}`,
+    `<button class="btn-primary" id="r2Next">On to Round 3 →</button>`
+  );
+  if (passed) confetti();
+  $('#r2Next').onclick = () => { hideModal(); state.screen = 'round3'; state.round = 3; initRound3(); render(); };
+}
+
+/* ========== SCREEN: ROUND 3 — ABSTRACT GLOW HUNT ========== */
+function initRound3() {
+  state.r3 = {
+    sentences: ROUND3_SENTENCES.map(s => ({
+      ...s,
+      tokens: s.sentence.split(/(\s+)/).map(tok => {
+        const clean = tok.replace(/[.,!?;:'"]/g, '').toLowerCase();
+        const isTarget = s.abstract.includes(clean);
+        return { text: tok, clean, isTarget, found: false };
+      }),
+    })),
+    correct: 0,
+    wrong: 0,
+    targetTotal: ROUND3_SENTENCES.reduce((acc, s) => acc + s.abstract.length, 0),
+  };
+}
+
+function renderRound3() {
+  const r = state.r3;
+  setApp(`
+    ${topbar()}
+    <div class="round-header">
+      <div>
+        <div class="label">Round 3 of 5 · 5 min</div>
+        <h2>Abstract Glow Hunt</h2>
+      </div>
+      <div class="meta">
+        <span class="pill">✨ ${r.correct} / ${r.targetTotal}</span>
+      </div>
+    </div>
+
+    <div style="text-align:center;color:var(--ink-soft);margin-bottom:8px;">
+      Tap the words that name a <strong>feeling, idea, or quality</strong> — things you cannot touch.
+    </div>
+
+    <div class="sentence-wall" id="r3Wall">
+      ${r.sentences.map((s, si) => `
+        <div class="sentence">
+          ${s.tokens.map((t, ti) =>
+            /^\s+$/.test(t.text) ? t.text :
+              `<span class="w tappable" data-si="${si}" data-ti="${ti}">${t.text}</span>`
+          ).join('')}
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="feedback" id="r3Fb"></div>
+
+    <div class="center-actions">
+      <button class="btn-primary" id="r3Done">Finish Round →</button>
+    </div>
+  `);
+
+  $$('#r3Wall .w').forEach(el => {
+    el.onclick = () => {
+      const si = +el.dataset.si, ti = +el.dataset.ti;
+      const tok = r.sentences[si].tokens[ti];
+      const fb = $('#r3Fb');
+      if (tok.found) return;
+      if (tok.isTarget) {
+        tok.found = true;
+        el.classList.add('abstract-glow');
+        r.correct++;
+        recordAnswer('abstract', true);
+        fb.className = 'feedback correct';
+        fb.textContent = `Yes! "${tok.clean}" names a quality, feeling, or idea.`;
+        caption(`Correct. ${tok.clean} is abstract.`);
+        if (r.correct === r.targetTotal) setTimeout(finishRound3, 800);
+      } else {
+        el.classList.add('wrong-tap');
+        r.wrong++;
+        recordAnswer('abstract', false);
+        fb.className = 'feedback hint';
+        fb.textContent = `Ask yourself: can you touch this, or can you only feel/understand it?`;
+        caption('Not abstract.');
+        setTimeout(() => el.classList.remove('wrong-tap'), 400);
+      }
+    };
+  });
+
+  $('#r3Done').onclick = finishRound3;
+}
+
+function finishRound3() {
+  const r = state.r3;
+  const passed = r.correct >= 6;
+  showModal(
+    passed ? '✨ Abstract Gallery unlocked!' : 'Round 3 complete',
+    `You found <strong>${r.correct} / ${r.targetTotal}</strong> abstract nouns. ${passed ? 'You see what others cannot touch!' : 'Good thinking.'}`,
+    `<button class="btn-primary" id="r3Next">On to Round 4 →</button>`
+  );
+  if (passed) confetti();
+  $('#r3Next').onclick = () => { hideModal(); state.screen = 'round4'; state.round = 4; initRound4(); render(); };
+}
+
+/* ========== SCREEN: ROUND 4 — GROUP BUILDER ========== */
+function initRound4() {
+  state.r4 = {
+    groups: shuffle(ROUND4_GROUPS),
+    objects: shuffle(ROUND4_OBJECTS),
+    selectedGroup: null,
+    selectedObject: null,
+    pairs: [],
+    wrong: 0,
+  };
+}
+
+function renderRound4() {
+  const r = state.r4;
+  const usedGroups = new Set(r.pairs.map(p => p.group));
+  const usedObjects = new Set(r.pairs.map(p => p.object));
+  setApp(`
+    ${topbar()}
+    <div class="round-header">
+      <div>
+        <div class="label">Round 4 of 5 · 5 min</div>
+        <h2>Group Builder</h2>
+      </div>
+      <div class="meta">
+        <span class="pill">✓ ${r.pairs.filter(p=>p.correct).length} / ${ROUND4_GROUPS.length}</span>
+      </div>
+    </div>
+
+    <div style="text-align:center;color:var(--ink-soft);margin-bottom:8px;">
+      Pick one <strong>group word</strong> and one <strong>noun</strong> to make a group phrase: <em>"team of players", "bunch of bananas"</em>...
+    </div>
+
+    <div class="builder">
+      <div class="shelf">
+        <h4>👥 Group words</h4>
+        ${r.groups.map(g => `
+          <div class="token ${r.selectedGroup===g?'selected':''} ${usedGroups.has(g)?'used':''}" data-kind="group" data-word="${g}">${g}</div>
+        `).join('')}
+      </div>
+
+      <div class="pairs">
+        <h4>Collective Corner</h4>
+        ${r.pairs.length === 0 ? '<div style="font-size:14px;color:var(--ink-soft);text-align:center;padding:30px 10px;font-style:italic;">Pairs will appear here...</div>' : ''}
+        ${r.pairs.map(p => `
+          <div class="pair">${p.group} <span class="x">of</span> ${p.object} ${p.correct?'✓':'✗'}</div>
+        `).join('')}
+      </div>
+
+      <div class="shelf">
+        <h4>🦴 Nouns / things</h4>
+        ${r.objects.map(o => `
+          <div class="token ${r.selectedObject===o?'selected':''} ${usedObjects.has(o)?'used':''}" data-kind="object" data-word="${o}">${o}</div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="feedback" id="r4Fb"></div>
+
+    <div class="center-actions">
+      <button class="btn-primary" id="r4Done">Finish Round →</button>
+    </div>
+  `);
+
+  $$('.token').forEach(t => {
+    t.onclick = () => {
+      const kind = t.dataset.kind;
+      const word = t.dataset.word;
+      if (kind === 'group') r.selectedGroup = (r.selectedGroup === word ? null : word);
+      else r.selectedObject = (r.selectedObject === word ? null : word);
+
+      if (r.selectedGroup && r.selectedObject) {
+        const expected = ROUND4_PAIRS[r.selectedGroup];
+        const correct = expected === r.selectedObject;
+        r.pairs.push({ group: r.selectedGroup, object: r.selectedObject, correct });
+        const fb = $('#r4Fb');
+        if (correct) {
+          fb.className = 'feedback correct';
+          fb.textContent = `Good! "${r.selectedGroup} of ${r.selectedObject}" — a collective noun names a group.`;
+          recordAnswer('collective', true);
+          caption(`Correct group phrase: ${r.selectedGroup} of ${r.selectedObject}.`);
+        } else {
+          fb.className = 'feedback hint';
+          fb.textContent = `Try a familiar phrase. Hint: a "${r.selectedGroup}" usually pairs with "${expected}".`;
+          recordAnswer('collective', false);
+          caption('Not the usual pairing.');
+          r.wrong++;
+        }
+        r.selectedGroup = null;
+        r.selectedObject = null;
+        setTimeout(render, 700);
+      } else {
+        render();
+      }
+    };
+  });
+
+  $('#r4Done').onclick = finishRound4;
+}
+
+function finishRound4() {
+  const r = state.r4;
+  const correctPairs = r.pairs.filter(p => p.correct).length;
+  const passed = correctPairs >= 6;
+  showModal(
+    passed ? '👥 Collective Corner unlocked!' : 'Round 4 complete',
+    `You built <strong>${correctPairs}</strong> correct group phrases. ${passed ? 'Excellent grouping!' : 'Good try.'}`,
+    `<button class="btn-primary" id="r4Next">On to Round 5 →</button>`
+  );
+  if (passed) confetti();
+  $('#r4Next').onclick = () => { hideModal(); state.screen = 'round5'; state.round = 5; initRound5(); render(); };
+}
+
+/* ========== SCREEN: ROUND 5 — EXHIBIT LABEL MAKER ========== */
+function initRound5() {
+  state.r5 = {
+    exhibits: shuffle(ROUND5_EXHIBITS).slice(),
+    idx: 0,
+    slot1: null,  // {word, type, cardIdx}
+    slot2: null,
+    selectedCard: null,
+    submitted: false,
+    correctLabels: 0,
+  };
+}
+
+function renderRound5() {
+  const r = state.r5;
+  if (r.idx >= r.exhibits.length) return finishRound5();
+  const ex = r.exhibits[r.idx];
+  const usedIdxs = new Set([r.slot1?.cardIdx, r.slot2?.cardIdx].filter(x => x !== undefined && x !== null));
+
+  setApp(`
+    ${topbar()}
+    <div class="round-header">
+      <div>
+        <div class="label">Round 5 of 5 · 6 min</div>
+        <h2>Exhibit Label Maker</h2>
+      </div>
+      <div class="meta">
+        <span class="pill">Exhibit ${r.idx+1} / ${r.exhibits.length}</span>
+      </div>
+    </div>
+
+    <div class="exhibit">
+      <span class="scene-emoji">${ex.emoji}</span>
+      <div class="scene-name">${ex.name}</div>
+      <div class="scene-context">${ex.context}</div>
+    </div>
+
+    <div style="text-align:center;color:var(--ink-soft);margin-bottom:8px;">
+      Build a label using <strong>two noun cards</strong>. Use at least one ${ex.requiredTypes.map(t => `<span style="color:var(--ink);font-weight:700">${HALLS[t].short}</span>`).join(' and one ')} noun.
+    </div>
+
+    <div class="label-template">
+      "This exhibit shows
+      <span class="label-slot ${r.slot1?'filled has-card':'empty'}" data-slot="1">${r.slot1 ? r.slot1.word : ''}</span>
+      and
+      <span class="label-slot ${r.slot2?'filled has-card':'empty'}" data-slot="2">${r.slot2 ? r.slot2.word : ''}</span>
+      ."
+    </div>
+
+    <div class="noun-tray">
+      ${ex.cards.map((c, ci) => `
+        <button class="tray-card ${r.selectedCard===ci?'selected':''} ${usedIdxs.has(ci)?'used':''}" data-ci="${ci}">
+          ${c.word}
+          <span class="ntag">${HALLS[c.type].short}</span>
+        </button>
+      `).join('')}
+    </div>
+
+    <div class="feedback" id="r5Fb"></div>
+
+    <div class="center-actions">
+      <button class="btn-ghost" id="r5Clear">Clear label</button>
+      <button class="btn-primary" id="r5Submit" ${(r.slot1 && r.slot2) ? '' : 'disabled style="opacity:0.4;"'}>
+        Submit label
+      </button>
+    </div>
+  `);
+
+  // Tray card click → select
+  $$('.tray-card').forEach(t => {
+    t.onclick = () => {
+      r.selectedCard = +t.dataset.ci;
+      render();
+    };
+  });
+
+  // Slot click → place selected card
+  $$('.label-slot').forEach(s => {
+    s.onclick = () => {
+      if (r.selectedCard === null) return;
+      const slotN = +s.dataset.slot;
+      const card = ex.cards[r.selectedCard];
+      const slotObj = { word: card.word, type: card.type, cardIdx: r.selectedCard };
+      if (slotN === 1) r.slot1 = slotObj;
+      else r.slot2 = slotObj;
+      r.selectedCard = null;
+      render();
+    };
+  });
+
+  $('#r5Clear').onclick = () => { r.slot1 = null; r.slot2 = null; r.selectedCard = null; render(); };
+  $('#r5Submit').onclick = () => {
+    if (!r.slot1 || !r.slot2) return;
+    const types = [r.slot1.type, r.slot2.type];
+    const matchesRequired = ex.requiredTypes.every(rt => types.includes(rt));
+    const fb = $('#r5Fb');
+    if (matchesRequired) {
+      fb.className = 'feedback correct';
+      fb.innerHTML = `Your label uses nouns clearly. Beautiful curator work!`;
+      r.correctLabels++;
+      recordAnswer(r.slot1.type, true);
+      recordAnswer(r.slot2.type, true);
+      caption('Label accepted.');
+      confetti();
+      setTimeout(() => {
+        r.idx++; r.slot1 = null; r.slot2 = null; r.selectedCard = null;
+        render();
+      }, 1600);
+    } else {
+      fb.className = 'feedback hint';
+      fb.innerHTML = `Almost — try to use one <strong>${HALLS[ex.requiredTypes[0]].short}</strong> noun and one <strong>${HALLS[ex.requiredTypes[1]].short}</strong> noun.`;
+      caption('Try a different pairing.');
+    }
+  };
+}
+
+function finishRound5() {
+  const r = state.r5;
+  showModal(
+    'Round 5 complete',
+    `You built <strong>${r.correctLabels}</strong> strong labels. Time for your Curator Recap.`,
+    `<button class="btn-primary" id="r5Next">See your badge →</button>`
+  );
+  $('#r5Next').onclick = () => { hideModal(); state.screen = 'recap'; render(); };
+}
+
+/* ========== SCREEN: RECAP ========== */
+function renderRecap() {
+  // Overall accuracy
+  const tot = Object.values(state.typeStats).reduce((a,s) => ({c:a.c+s.correct,t:a.t+s.attempted}), {c:0,t:0});
+  const overall = tot.t === 0 ? 0 : Math.round((tot.c / tot.t) * 100);
+  const badge = overall >= 75 && Object.values(state.typeStats).every(s => s.correct >= 3);
+  // Find weakest
+  let weakest = null, weakestPct = 2;
+  Object.entries(state.typeStats).forEach(([k,s]) => {
+    if (s.attempted === 0) return;
+    const p = s.correct/s.attempted;
+    if (p < weakestPct) { weakestPct = p; weakest = k; }
+  });
+
+  setApp(`
+    ${topbar()}
+    <div class="recap">
+      <div class="badge-hero ${badge?'':'locked'}">${badge?'🏆':'🔒'}</div>
+      <h2>${badge ? 'Curator Badge unlocked!' : 'Curator path opened'}</h2>
+      <div class="accuracy">Overall accuracy: <strong>${overall}%</strong></div>
+
+      <div class="recap-grid">
+        ${Object.entries(HALLS).map(([k,h]) => {
+          const s = state.typeStats[k];
+          const mastered = s.correct >= 3 && (s.attempted === 0 ? false : s.correct/s.attempted >= 0.6);
+          return `
+            <div class="recap-cell ${mastered?'mastered':''}">
+              <span class="ricon">${h.icon}</span>
+              <div class="rname">${h.name}</div>
+              <div class="rscore">${s.correct}<span style="font-size:14px;color:var(--ink-soft);">/${s.attempted}</span></div>
+            </div>`;
+        }).join('')}
+      </div>
+
+      ${weakest ? `
+        <div class="weak-tip">
+          <div style="font-size:24px;">📚</div>
+          <div>
+            <div style="font-weight:800;margin-bottom:4px;">Practice suggestion</div>
+            <div style="color:var(--ink-soft);">Spend a little more time on <strong>${HALLS[weakest].name}</strong>. Re-read the mini lesson and try Round ${weakestRoundFor(weakest)} again.</div>
+          </div>
+        </div>
+      ` : ''}
+
+      <div class="center-actions">
+        <button class="btn-ghost" id="recapPrint">🖨️ Print summary</button>
+        <button class="btn-primary" id="recapReset">Play Again ↻</button>
+      </div>
+    </div>
+  `);
+
+  if (badge) confetti();
+  $('#recapPrint').onclick = () => window.print();
+  $('#recapReset').onclick = resetGame;
+}
+
+function weakestRoundFor(type) {
+  return { common: 1, proper: 2, abstract: 3, collective: 4 }[type] || 1;
+}
+
+/* ========== STARTUP ========== */
+render();
+</script>
+</body>
+</html>
